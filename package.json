@@ -21,5 +21,8 @@
   "homepage": "https://github.com/Nic0lasSouza/teste-ebac-ui#readme",
   "devDependencies": {
     "cypress": "^16.6.0"
+  },
+  "dependencies": {
+    "@faker-js/faker": "^10.6.0"
   }
 }
