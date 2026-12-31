@@ -2,7 +2,7 @@
 
 describe('Funcionalidade pagina de Produtos', () => {
     beforeEach(() => {
-        cy.visit('https://lojaebac.ebaconline.art.br/produtos/')
+        cy.visit('produtos/')
     })
     it('Deve selecionar um produto da lista',() => {
         cy.get('[class="product-block grid"]').contains('Ariel Roll Sleeve Sweatshirt').click()

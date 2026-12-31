@@ -1,17 +1,35 @@
 /// <reference types="cypress" />
+const perfil = require('../fixtures/perfil.json')
+
 context('Funcionalidade de Login', () => {
 
     beforeEach(() => {
-        cy.visit('https://lojaebac.ebaconline.art.br/minha-conta/')
+        cy.visit('minha-conta/')
     })
 
-    afterEach(() => {
-        cy.screenshot()
-    })
+    //afterEach(() => {
+        //cy.screenshot()
+    //})
     
     it('Deve fazer login com sucesso', () => {
-        cy.get('#username').type('aluno_ebac@teste.com')
-        cy.get('#password').type('teste@teste.com')
+        cy.get('#username').type(perfil.usuario)
+        cy.get('#password').type(perfil.senha)
+        cy.get('.woocommerce-form > .button').click()
+        cy.get('.page-title').should('contain', 'Minha conta')
+        cy.get('.woocommerce-MyAccount-content > :nth-child(2)').should('contain', 'Olá, aluno_ebac (não é aluno_ebac? Sair)')
+    })
+    it.only('Deve fazer login com sucesso usando fixture', () => {
+        cy.fixture('perfil').then(dados =>{
+            cy.get('#username').type(dados.usuario)
+            cy.get('#password').type(dados.senha, {log: false})
+            cy.get('.woocommerce-form > .button').click()
+            cy.get('.page-title').should('contain', 'Minha conta')
+            cy.get('.woocommerce-MyAccount-content > :nth-child(2)').should('contain', 'Olá, aluno_ebac (não é aluno_ebac? Sair)')
+        })
+    })
+    it('Deve fazer login com sucesso usando arquivos de dados', () => {
+        cy.get('#username').type()
+        cy.get('#password').type()
         cy.get('.woocommerce-form > .button').click()
         cy.get('.page-title').should('contain', 'Minha conta')
         cy.get('.woocommerce-MyAccount-content > :nth-child(2)').should('contain', 'Olá, aluno_ebac (não é aluno_ebac? Sair)')
@@ -34,5 +52,5 @@ context('Funcionalidade de Login', () => {
         cy.get('.woocommerce-form > .button').click()
         cy.get('.woocommerce-error').should('contain', 'Endereço de e-mail desconhecido. Verifique novamente ou tente seu nome de usuário.')
     })
-
+    it
 })

@@ -4,7 +4,7 @@ import { faker } from '@faker-js/faker';
 describe('Funcionalidade de Pré-Cadastro', () => {
 
     beforeEach(() => {
-        cy.visit('https://lojaebac.ebaconline.art.br/minha-conta/')
+        cy.visit('minha-conta/')
     })
     it('Deve completar o pré-cadastro com sucesso', () => {
         let nomeFaker = faker.person.firstName()
